@@ -1,44 +1,994 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My SCST1133 E-Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nurul Alia Sakinah — Data Engineering E-Portfolio</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            ink: '#1E241F',
+            sage: '#6B8272',
+            'sage-soft': '#EBF0EC',
+            rose: '#B87D7A',
+            'rose-soft': '#F6ECEB',
+            sand: '#E6E1D8',
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --ivory: #FAF8F5;
+      --ink: #1E241F;
+      --sage: #6B8272;
+      --rose: #B87D7A;
+    }
+
+    body {
+      background-color: var(--ivory);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Subtle tactile paper grain overlay via inline SVG noise */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Soft cursor-following radial glow */
+    #cursor-glow {
+      position: fixed;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(184, 125, 122, 0.12) 0%, rgba(107, 130, 114, 0.07) 45%, rgba(250, 248, 245, 0) 70%);
+      transition: opacity 0.4s ease;
+    }
+
+    /* Ambient floating petals canvas */
+    #petal-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Razor-thin top scroll progress bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, #6B8272 0%, #B87D7A 100%);
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    /* Delicate glassmorphism cards */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.66);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(230, 225, 216, 0.9);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 45px -18px rgba(30, 36, 31, 0.11), 0 8px 20px -12px rgba(184, 125, 122, 0.18);
+      border-color: rgba(184, 125, 122, 0.55);
+    }
+
+    /* Arched editorial portrait frame */
+    .arch-frame {
+      border-radius: 999px 999px 24px 24px;
+    }
+
+    /* Slow rotating circular badge */
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin-slow 24s linear infinite;
+    }
+
+    /* Subtle hero word reveal */
+    @keyframes word-rise {
+      0% { opacity: 0; transform: translateY(22px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .hero-reveal {
+      opacity: 0;
+      animation: word-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.25s; }
+    .delay-3 { animation-delay: 0.4s; }
+    .delay-4 { animation-delay: 0.55s; }
+
+    /* Scroll reveal utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Editable placeholder styling */
+    .ph {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78em;
+      color: #9A5F5C;
+      background-color: #F6ECEB;
+      border-bottom: 1px dashed #B87D7A;
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: normal;
+    }
+
+    /* Smooth accordion panel */
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .artifact-card[data-open="true"] .accordion-panel {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .toggle-icon {
+      transition: transform 0.35s ease, color 0.35s ease;
+    }
+    .artifact-card[data-open="true"] .toggle-icon {
+      transform: rotate(45deg);
+      color: #B87D7A;
+    }
+
+    /* Underline editorial link */
+    .link-editorial {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .link-editorial::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .link-editorial:hover::after {
+      transform: scaleX(0.65);
+    }
+
+    /* Filter button active state */
+    .filter-btn.active {
+      background-color: #1E241F;
+      color: #FAF8F5;
+      border-color: #1E241F;
+    }
+
+    /* Artifact inner tab active state */
+    .tab-btn.active {
+      color: #1E241F;
+      border-bottom-color: #B87D7A;
+      font-weight: 600;
+    }
+  </style>
 </head>
-<body>
-  <header>
-    <h1>Your Name</h1>
-    <p>SCST1133 Data Engineering Ecosystem</p>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#work">Selected Work</a>
-      <a href="#reflection">Reflection</a>
-    </nav>
+<body class="font-sans text-ink selection:bg-rose/20 selection:text-ink relative">
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Soft Cursor Glow -->
+  <div id="cursor-glow" class="hidden md:block" aria-hidden="true"></div>
+
+  <!-- Drifting Botanical Petals Canvas -->
+  <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
+  <!-- Tactile Paper Grain -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- ============================================================ -->
+  <!-- STICKY EDITORIAL NAVIGATION                                  -->
+  <!-- ============================================================ -->
+  <header class="sticky top-0 z-50 bg-ivory/85 backdrop-blur-md border-b border-sand/80">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <!-- Tiny botanical bud emblem -->
+        <svg class="w-5 h-5 text-sage group-hover:text-rose transition-colors duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M12 21V11" />
+          <path d="M12 11c0-4.5-3-7.5-3-7.5S6 6.5 6 11c0 2.5 2.5 4 6 4Z" fill="#F6ECEB" stroke="#B87D7A" />
+          <path d="M12 11c0-4.5 3-7.5 3-7.5s3 3 3 7.5c0 2.5-2.5 4-6 4Z" fill="#F6ECEB" stroke="#B87D7A" />
+          <path d="M12 17c-3 0-5-1.5-5-3.5 2.5 0 4 1 5 3.5Z" fill="#EBF0EC" stroke="#6B8272" />
+        </svg>
+        <span class="font-serif italic text-xl tracking-wide text-ink">N. Alia Sakinah</span>
+      </a>
+      <nav class="flex items-center gap-5 sm:gap-8 text-[11px] font-mono uppercase tracking-[0.14em] text-sage">
+        <a href="#about" class="hover:text-ink transition-colors">Profile</a>
+        <a href="#scst1133" class="hover:text-ink transition-colors">SCST1133 Archive</a>
+        <a href="#contact" class="hidden sm:inline-block px-4 py-1.5 rounded-full border border-sand text-ink hover:border-rose hover:bg-rose-soft/60 transition-all duration-300">
+          Links
+        </a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section id="about">
-      <h2>Professional Profile</h2>
-      <p>Write a short professional introduction here.</p>
+  <main id="top" class="relative z-10 max-w-6xl mx-auto px-5 sm:px-10">
+
+    <!-- ============================================================ -->
+    <!-- 01. ASYMMETRIC EDITORIAL HERO SECTION                        -->
+    <!-- ============================================================ -->
+    <section class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32">
+      <!-- Delicate fine-line botanical stem illustration in top-right corner -->
+      <svg class="pointer-events-none select-none hidden lg:block absolute top-4 right-0 w-64 h-80 text-sage/35" viewBox="0 0 220 300" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M175 285 C150 220, 138 155, 108 75" />
+        <path d="M148 214 C122 204, 102 182, 96 164 C118 170, 138 190, 148 214 Z" fill="#EBF0EC" fill-opacity="0.65" />
+        <path d="M135 166 C162 156, 182 134, 188 116 C166 122, 146 142, 135 166 Z" fill="#EBF0EC" fill-opacity="0.65" />
+        <path d="M122 118 C96 108, 78 86, 72 68 C94 74, 112 94, 122 118 Z" fill="#EBF0EC" fill-opacity="0.65" />
+        <g transform="translate(108, 72)" stroke="#B87D7A" stroke-opacity="0.55">
+          <ellipse cx="0" cy="-11" rx="6" ry="10" fill="#F6ECEB" fill-opacity="0.85" />
+          <ellipse cx="10.5" cy="-3.5" rx="6" ry="10" transform="rotate(72 10.5 -3.5)" fill="#F6ECEB" fill-opacity="0.85" />
+          <ellipse cx="6.5" cy="9" rx="6" ry="10" transform="rotate(144 6.5 9)" fill="#F6ECEB" fill-opacity="0.85" />
+          <ellipse cx="-6.5" cy="9" rx="6" ry="10" transform="rotate(216 -6.5 9)" fill="#F6ECEB" fill-opacity="0.85" />
+          <ellipse cx="-10.5" cy="-3.5" rx="6" ry="10" transform="rotate(288 -10.5 -3.5)" fill="#F6ECEB" fill-opacity="0.85" />
+          <circle cx="0" cy="0" r="3.5" fill="#B87D7A" fill-opacity="0.45" stroke="none" />
+        </g>
+      </svg>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
+        <!-- Left: Editorial Headline & Actions -->
+        <div class="lg:col-span-7 space-y-7">
+          <div class="hero-reveal delay-1 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-card text-[11px] font-mono uppercase tracking-[0.14em] text-sage">
+            <span class="w-1.5 h-1.5 rounded-full bg-rose"></span>
+            Semester 1 &bull; Session 2026/2027 &bull; UTM
+          </div>
+
+          <h1 class="hero-reveal delay-2 font-serif text-5xl sm:text-6xl xl:text-7xl leading-[0.98] tracking-tight text-ink">
+            <span class="block font-medium">Nurul Alia</span>
+            <span class="block italic font-normal text-rose mt-1">Sakinah</span>
+            <span class="block text-2xl sm:text-3xl font-normal text-ink/75 mt-3 tracking-normal">Binti Mohd Ajis</span>
+          </h1>
+
+          <p class="hero-reveal delay-3 text-[15px] sm:text-base text-ink/80 leading-[1.8] max-w-xl font-light">
+            First-year undergraduate pursuing a <strong class="font-medium text-ink">Bachelor of Computer Science (Data Engineering) with Honours</strong> at Universiti Teknologi Malaysia. A quiet botanical archive documenting structured data pipelines, coursework reflections, and thoughtful growth.
+          </p>
+
+          <!-- Quick-jump pills & Links -->
+          <div class="hero-reveal delay-4 flex flex-wrap items-center gap-3 pt-1">
+            <a href="#scst1133" class="px-6 py-3 rounded-full bg-ink text-ivory text-xs font-mono uppercase tracking-[0.12em] hover:bg-rose transition-colors duration-300 shadow-sm">
+              Explore SCST1133 Archive
+            </a>
+            <a href="#about" class="px-6 py-3 rounded-full glass-card text-ink text-xs font-mono uppercase tracking-[0.12em] hover:border-rose">
+              Core Profile
+            </a>
+          </div>
+
+          <div class="hero-reveal delay-4 flex flex-wrap items-center gap-x-7 gap-y-2.5 pt-3 text-xs font-mono uppercase tracking-[0.1em] text-sage">
+            <a href="https://github.com/nurulaliasakinah" target="_blank" rel="noopener noreferrer" class="link-editorial hover:text-ink transition-colors">
+              GitHub ↗
+            </a>
+            <a href="https://nurulaliasakinah.github.io" target="_blank" rel="noopener noreferrer" class="link-editorial hover:text-ink transition-colors">
+              E-Portfolio ↗
+            </a>
+            <a href="#" class="link-editorial hover:text-ink transition-colors">
+              LinkedIn <span class="ph">[Your LinkedIn URL]</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Arched Portrait + Rotating Circular Text Badge -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end hero-reveal delay-3">
+          <div class="relative w-64 sm:w-72 md:w-80">
+            <!-- Soft floral aura behind arch -->
+            <div class="absolute -inset-4 rounded-full bg-gradient-to-tr from-rose/15 via-sage-soft/60 to-rose-soft/60 blur-2xl -z-10"></div>
+
+            <!-- Rotating Circular Text Badge -->
+            <svg class="hidden sm:block absolute -top-11 -right-11 w-32 h-32 animate-spin-slow z-20 pointer-events-none" viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <path id="badgePath" d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+              </defs>
+              <text fill="#6B8272" font-family="JetBrains Mono, monospace" font-size="8.2" letter-spacing="2.2">
+                <textPath href="#badgePath">
+                  DATA ENGINEERING • UTM • 2026/2027 •
+                </textPath>
+              </text>
+              <circle cx="60" cy="60" r="3" fill="#B87D7A" />
+            </svg>
+
+            <!-- Arch Frame -->
+            <div class="p-2.5 glass-card arch-frame shadow-lg shadow-ink/5">
+              <div class="w-full aspect-[4/5] arch-frame overflow-hidden bg-sage-soft relative">
+                <img
+                  src="profile.jpg"
+                  alt="Portrait of Nurul Alia Sakinah Binti Mohd Ajis"
+                  class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                  onerror="this.onerror=null; this.src='https://placehold.co/480x600/EBF0EC/6B8272?text=profile.jpg';"
+                />
+              </div>
+            </div>
+
+            <!-- Floating botanical caption -->
+            <div class="absolute -bottom-5 -left-4 sm:-left-6 px-4 py-2.5 rounded-2xl glass-card shadow-sm flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-sage shrink-0"></span>
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-sage">Skudai, Johor</p>
+                <p class="font-serif italic text-sm text-ink leading-tight">First-Year Undergraduate</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Scroll Indicator -->
+      <div class="hidden sm:flex items-center justify-center gap-3 mt-20 text-[11px] font-mono uppercase tracking-[0.18em] text-sage/80">
+        <span class="w-8 h-px bg-sand"></span>
+        <span>Scroll to explore</span>
+        <span class="w-8 h-px bg-sand"></span>
+      </div>
     </section>
 
-    <section id="work">
-      <h2>Selected Work</h2>
-      <article>
-        <h3>Design Thinking and Figma</h3>
-        <img src="images/project-screenshot.png"
-             alt="Screenshot of my Figma prototype">
-        <p>Explain the artifact and your contribution.</p>
-      </article>
+    <!-- Delicate Botanical Divider -->
+    <div class="reveal flex items-center justify-center gap-5 py-6" aria-hidden="true">
+      <span class="h-px flex-1 max-w-[140px] bg-gradient-to-r from-transparent to-sand"></span>
+      <svg class="w-8 h-8 text-sage" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M16 28V12" />
+        <path d="M16 21c-4.5 0-7.5-2.5-7.5-5.5 3 0 6 1.5 7.5 5.5Z" fill="#EBF0EC" />
+        <path d="M16 17c4.5 0 7.5-2.5 7.5-5.5-3 0-6 1.5-7.5 5.5Z" fill="#EBF0EC" />
+        <circle cx="16" cy="8.5" r="3.2" stroke="#B87D7A" fill="#F6ECEB" />
+      </svg>
+      <span class="h-px flex-1 max-w-[140px] bg-gradient-to-l from-transparent to-sand"></span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 02. BENTO GRID: ABOUT & CORE INFORMATION                     -->
+    <!-- ============================================================ -->
+    <section id="about" class="py-16 sm:py-24">
+      <div class="reveal max-w-2xl mb-12">
+        <p class="font-mono text-xs uppercase tracking-[0.16em] text-sage mb-3">01 / Profile &amp; Foundations</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-ink">
+          Rooted in Curiosity, <span class="italic font-normal text-rose">Growing in Data.</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
+        <!-- Bento Card 1: Programme & Education (Wide) -->
+        <div class="reveal md:col-span-7 glass-card rounded-3xl p-7 sm:p-9 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-[11px] uppercase tracking-[0.15em] text-sage">Programme &amp; Education</span>
+            <span class="text-rose text-sm">&#10047;</span>
+          </div>
+          <div class="space-y-6 text-sm">
+            <div class="pb-5 border-b border-sand/80">
+              <p class="font-mono text-[11px] text-rose uppercase tracking-[0.1em] mb-1">2026 &mdash; Present</p>
+              <h3 class="font-serif text-2xl text-ink leading-snug">Universiti Teknologi Malaysia (UTM)</h3>
+              <p class="text-ink/80 mt-1">Bachelor of Computer Science (Data Engineering) with Honours &middot; Skudai, Johor</p>
+            </div>
+            <div class="pb-5 border-b border-sand/80">
+              <p class="font-mono text-[11px] text-sage uppercase tracking-[0.1em] mb-1">Completed May 2026</p>
+              <h3 class="font-serif text-xl text-ink leading-snug">Universiti Teknologi MARA (UiTM) Dengkil</h3>
+              <p class="text-ink/80 mt-1">Foundation in Engineering &mdash; built early grounding in mathematics, sciences, and analytical thinking.</p>
+            </div>
+            <div>
+              <p class="font-mono text-[11px] text-sage uppercase tracking-[0.1em] mb-1">Secondary Education</p>
+              <h3 class="font-serif text-xl text-ink leading-snug">SMKA NAIM LIL-BANAT</h3>
+              <p class="text-ink/80 mt-1">Secondary Education (Sains Tulen) &amp; School Prefect (Pengawas).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Card 2: Technical Skills & Tools -->
+        <div class="reveal md:col-span-5 glass-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-[11px] uppercase tracking-[0.15em] text-sage">Technical Skills &amp; Tools</span>
+              <span class="text-sage text-sm">&#10047;</span>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-sand text-xs text-ink font-medium">C++</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-sand text-xs text-ink font-medium">Discrete Structures</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-sand text-xs text-ink font-medium">Digital Logic (Deeds)</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-sand text-xs text-ink font-medium">Cloud Computing</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-sand text-xs text-ink font-medium">Data Engineering</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-sand text-xs text-ink font-medium">VS Code</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-sand text-xs text-ink font-medium">GitHub &amp; Copilot</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-sand text-xs text-ink font-medium">Canva / CapCut</span>
+            </div>
+          </div>
+          <div class="mt-8 pt-6 border-t border-sand/80">
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-sage mb-2">Interests</p>
+            <p class="text-sm text-ink/85 leading-relaxed">
+              Structured data engineering workflows, building practical projects, candid &amp; low-light photography, and quiet aesthetic curation.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bento Card 3: Courses, Workshops & Leadership (Full Width) -->
+        <div class="reveal md:col-span-12 glass-card rounded-3xl p-7 sm:p-9">
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-[11px] uppercase tracking-[0.15em] text-sage">Courses, Workshops, Honours, Projects &amp; Volunteering</span>
+            <span class="font-mono text-[11px] text-sage/80 hidden sm:inline">Session 2026/2027</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 text-sm">
+            <div class="space-y-1.5">
+              <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-rose">Core Course</p>
+              <h4 class="font-serif text-xl text-ink">SCST1133 Data Engineering Ecosystem</h4>
+              <p class="text-ink/75 leading-relaxed">Exploring modern data architecture, ingestion reliability, ethics, and lifecycle thinking (Group S2-G3).</p>
+            </div>
+            <div class="space-y-1.5">
+              <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-sage">Industry Talk &bull; Nov 3, 2026</p>
+              <h4 class="font-serif text-xl text-ink">Creative Thinking at UTM</h4>
+              <p class="text-ink/75 leading-relaxed">Gaining fresh perspectives on framing open-ended engineering problems creatively and collaboratively.</p>
+            </div>
+            <div class="space-y-1.5">
+              <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-rose">Volunteering &bull; Feb&ndash;Mar 2027</p>
+              <h4 class="font-serif text-xl text-ink">AIESEC in Johor Bahru &mdash; Project SYLC</h4>
+              <p class="text-ink/75 leading-relaxed">MYV volunteering initiative aligned with SDG 8 (Decent Work &amp; Economic Growth).</p>
+            </div>
+          </div>
+          <div class="mt-6 pt-5 border-t border-sand/80 text-xs text-ink/75 flex flex-wrap items-center gap-2">
+            <span class="font-mono uppercase tracking-[0.1em] text-sage">Certificates, Honours &amp; Projects:</span>
+            <span class="ph">[Add workshops, certificates, honours, or personal projects here]</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="reflection">
-      <h2>Course Reflection</h2>
-      <p>Explain what you learned and what you would improve.</p>
+    <!-- ============================================================ -->
+    <!-- 03. INTERACTIVE SCST1133 WORK, EVIDENCE & REFLECTIONS        -->
+    <!-- ============================================================ -->
+    <section id="scst1133" class="py-16 sm:py-24">
+      <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.16em] text-sage mb-3">02 / Coursework Archive</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-ink">
+            SCST1133 <span class="italic font-normal text-rose">Evidence &amp; Reflections</span>
+          </h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter SCST1133 artifacts">
+          <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-full border border-sand text-[11px] font-mono uppercase tracking-[0.12em] text-sage hover:border-ink transition-all cursor-pointer">
+            All (06)
+          </button>
+          <button type="button" data-filter="design" class="filter-btn px-4 py-2 rounded-full border border-sand text-[11px] font-mono uppercase tracking-[0.12em] text-sage hover:border-ink transition-all cursor-pointer">
+            Design &amp; Media
+          </button>
+          <button type="button" data-filter="industry" class="filter-btn px-4 py-2 rounded-full border border-sand text-[11px] font-mono uppercase tracking-[0.12em] text-sage hover:border-ink transition-all cursor-pointer">
+            Industry
+          </button>
+          <button type="button" data-filter="data" class="filter-btn px-4 py-2 rounded-full border border-sand text-[11px] font-mono uppercase tracking-[0.12em] text-sage hover:border-ink transition-all cursor-pointer">
+            Data &amp; Technical
+          </button>
+        </div>
+      </div>
+
+      <!-- Artifact Accordion Cards Container -->
+      <div id="artifacts-list" class="space-y-4">
+
+        <!-- ARTIFACT 01 -->
+        <article class="artifact-card reveal glass-card rounded-3xl overflow-hidden" data-category="design" data-open="true">
+          <button type="button" class="artifact-trigger w-full px-6 sm:px-9 py-6 flex items-center justify-between gap-4 text-left cursor-pointer">
+            <div class="flex items-baseline gap-4 sm:gap-7">
+              <span class="font-serif italic text-2xl sm:text-3xl text-rose shrink-0">01</span>
+              <div>
+                <h3 class="font-serif text-xl sm:text-2xl text-ink leading-snug">Design Thinking &amp; Figma Project</h3>
+                <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-sage mt-1">Empathize &bull; Define &bull; Prototype</p>
+              </div>
+            </div>
+            <span class="toggle-icon font-mono text-2xl text-sage leading-none shrink-0">+</span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner">
+              <div class="px-6 sm:px-9 pb-8 pt-2 border-t border-sand/70">
+                <!-- Inner Tab Switcher -->
+                <div class="flex gap-6 border-b border-sand/70 mb-6 text-xs font-mono uppercase tracking-[0.12em] text-sage">
+                  <button type="button" data-tab="evidence" class="tab-btn active pb-3 border-b-2 border-transparent cursor-pointer">Evidence &amp; Work</button>
+                  <button type="button" data-tab="reflection" class="tab-btn pb-3 border-b-2 border-transparent cursor-pointer">5-Part Reflection</button>
+                </div>
+
+                <!-- Tab 1: Evidence -->
+                <div class="tab-panel" data-panel="evidence">
+                  <dl class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm leading-relaxed">
+                    <div>
+                      <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-sage mb-1">Problem &amp; Core Idea</dt>
+                      <dd class="text-ink/85"><span class="ph">[Describe the problem identified and your proposed solution idea]</span></dd>
+                    </div>
+                    <div>
+                      <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-sage mb-1">My Contribution</dt>
+                      <dd class="text-ink/85"><span class="ph">[Summarise your specific role and team contributions]</span></dd>
+                    </div>
+                    <div>
+                      <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-sage mb-1">Figma Prototype Link</dt>
+                      <dd class="text-ink/85"><span class="ph">[Paste Figma prototype URL here]</span></dd>
+                    </div>
+                    <div>
+                      <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-sage mb-1">Screenshots / Visuals</dt>
+                      <dd class="text-ink/85"><span class="ph">[Add image path e.g. images/figma-1.png or embed description]</span></dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <!-- Tab 2: 5-Part Reflection -->
+                <div class="tab-panel hidden" data-panel="reflection">
+                  <ul class="space-y-3 text-sm text-ink/85 leading-relaxed">
+                    <li><strong class="text-ink font-medium">1. Summary, Contribution &amp; Learning:</strong> <span class="ph">[What you created, contributed, and learned]</span></li>
+                    <li><strong class="text-ink font-medium">2. Data Engineering Concept / Tool / Practice:</strong> <span class="ph">[How user-centred design informs data interfaces, schemas, or pipelines]</span></li>
+                    <li><strong class="text-ink font-medium">3. Meaningful Challenge / Decision / Limitation:</strong> <span class="ph">[Key trade-off or obstacle encountered]</span></li>
+                    <li><strong class="text-ink font-medium">4. Connection to SCST1133 CLO:</strong> <span class="ph">[CLO # placeholder]</span></li>
+                    <li><strong class="text-ink font-medium">5. Specific Improvement / Next Step:</strong> <span class="ph">[Concrete next step for future iterations]</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ARTIFACT 02 -->
+        <article class="artifact-card reveal glass-card rounded-3xl overflow-hidden" data-category="industry" data-open="false">
+          <button type="button" class="artifact-trigger w-full px-6 sm:px-9 py-6 flex items-center justify-between gap-4 text-left cursor-pointer">
+            <div class="flex items-baseline gap-4 sm:gap-7">
+              <span class="font-serif italic text-2xl sm:text-3xl text-rose shrink-0">02</span>
+              <div>
+                <h3 class="font-serif text-xl sm:text-2xl text-ink leading-snug">Industry Talk &mdash; Creative Thinking</h3>
+                <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-sage mt-1">UTM &bull; 3 November 2026</p>
+              </div>
+            </div>
+            <span class="toggle-icon font-mono text-2xl text-sage leading-none shrink-0">+</span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner">
+              <div class="px-6 sm:px-9 pb-8 pt-2 border-t border-sand/70">
+                <div class="flex gap-6 border-b border-sand/70 mb-6 text-xs font-mono uppercase tracking-[0.12em] text-sage">
+                  <button type="button" data-tab="evidence" class="tab-btn active pb-3 border-b-2 border-transparent cursor-pointer">Evidence &amp; Work</button>
+                  <button type="button" data-tab="reflection" class="tab-btn pb-3 border-b-2 border-transparent cursor-pointer">5-Part Reflection</button>
+                </div>
+
+                <div class="tab-panel" data-panel="evidence">
+                  <dl class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm leading-relaxed">
+                    <div>
+                      <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-sage mb-1">Poster &amp; Session Notes</dt>
+                      <dd class="text-ink/85"><span class="ph">[Add poster link/image and summary notes from 3 Nov 2026]</span></dd>
+                    </div>
+                    <div>
+                      <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-sage mb-1">Key Lessons &amp; Data Engineering Link</dt>
+                      <dd class="text-ink/85"><span class="ph">[How creative problem-solving applies to data pipelines and analytics]</span></dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div class="tab-panel hidden" data-panel="reflection">
+                  <ul class="space-y-3 text-sm text-ink/85 leading-relaxed">
+                    <li><strong class="text-ink font-medium">1. Summary, Contribution &amp; Learning:</strong> <span class="ph">[What you documented, shared, and learned]</span></li>
+                    <li><strong class="text-ink font-medium">2. Data Engineering Concept / Tool / Practice:</strong> <span class="ph">[Relevant data engineering practice or workflow insight]</span></li>
+                    <li><strong class="text-ink font-medium">3. Meaningful Challenge / Decision / Limitation:</strong> <span class="ph">[Key takeaway or limitation noted]</span></li>
+                    <li><strong class="text-ink font-medium">4. Connection to SCST1133 CLO:</strong> <span class="ph">[CLO # placeholder]</span></li>
+                    <li><strong class="text-ink font-medium">5. Specific Improvement / Next Step:</strong> <span class="ph">[How you will apply creative thinking in coursework]</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ARTIFACT 03 -->
+        <article class="artifact-card reveal glass-card rounded-3xl overflow-hidden" data-category="industry" data-open="false">
+          <button type="button" class="artifact-trigger w-full px-6 sm:px-9 py-6 flex items-center justify-between gap-4 text-left cursor-pointer">
+            <div class="flex items-baseline gap-4 sm:gap-7">
+              <span class="font-serif italic text-2xl sm:text-3xl text-rose shrink-0">03</span>
+              <div>
+                <h3 class="font-serif text-xl sm:text-2xl text-ink leading-snug">Industry Visit</h3>
+                <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-sage mt-1">Field Observation &amp; Professional Lessons</p>
+              </div>
+            </div>
+            <span class="toggle-icon font-mono text-2xl text-sage leading-none shrink-0">+</span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner">
+              <div class="px-6 sm:px-9 pb-8 pt-2 border-t border-sand/70">
+                <div class="flex gap-6 border-b border-sand/70 mb-6 text-xs font-mono uppercase tracking-[0.12em] text-sage">
+                  <button type="button" data-tab="evidence" class="tab-btn active pb-3 border-b-2 border-transparent cursor-pointer">Evidence &amp; Work</button>
+                  <button type="button" data-tab="reflection" class="tab-btn pb-3 border-b-2 border-transparent cursor-pointer">5-Part Reflection</button>
+                </div>
+
+                <div class="tab-panel" data-panel="evidence">
+                  <dl class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm leading-relaxed">
+                    <div>
+                      <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-sage mb-1">Approved Photographs &amp; Evidence</dt>
+                      <dd class="text-ink/85"><span class="ph">[Add approved visit photos/links]</span></dd>
+                    </div>
+                    <div>
+                      <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-sage mb-1">Observations, Report &amp; Lessons</dt>
+                      <dd class="text-ink/85"><span class="ph">[Summarise organisation workflow, observations, and report link]</span></dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div class="tab-panel hidden" data-panel="reflection">
+                  <ul class="space-y-3 text-sm text-ink/85 leading-relaxed">
+                    <li><strong class="text-ink font-medium">1. Summary, Contribution &amp; Learning:</strong> <span class="ph">[What you observed, contributed to the report, and learned]</span></li>
+                    <li><strong class="text-ink font-medium">2. Data Engineering Concept / Tool / Practice:</strong> <span class="ph">[Industry infrastructure, governance, or tooling observed]</span></li>
+                    <li><strong class="text-ink font-medium">3. Meaningful Challenge / Decision / Limitation:</strong> <span class="ph">[Constraint or realistic engineering trade-off seen]</span></li>
+                    <li><strong class="text-ink font-medium">4. Connection to SCST1133 CLO:</strong> <span class="ph">[CLO # placeholder]</span></li>
+                    <li><strong class="text-ink font-medium">5. Specific Improvement / Next Step:</strong> <span class="ph">[Skill or area you plan to strengthen next]</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ARTIFACT 04 -->
+        <article class="artifact-card reveal glass-card rounded-3xl overflow-hidden" data-category="data" data-open="false">
+          <button type="button" class="artifact-trigger w-full px-6 sm:px-9 py-6 flex items-center justify-between gap-4 text-left cursor-pointer">
+            <div class="flex items-baseline gap-4 sm:gap-7">
+              <span class="font-serif italic text-2xl sm:text-3xl text-rose shrink-0">04</span>
+              <div>
+                <h3 class="font-serif text-xl sm:text-2xl text-ink leading-snug">Data Engineering Lifecycle Video</h3>
+                <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-sage mt-1">Group S2-G3 &bull; Public Health England Case Study</p>
+              </div>
+            </div>
+            <span class="toggle-icon font-mono text-2xl text-sage leading-none shrink-0">+</span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner">
+              <div class="px-6 sm:px-9 pb-8 pt-2 border-t border-sand/70">
+                <div class="flex gap-6 border-b border-sand/70 mb-6 text-xs font-mono uppercase tracking-[0.12em] text-sage">
+                  <button type="button" data-tab="evidence" class="tab-btn active pb-3 border-b-2 border-transparent cursor-pointer">Evidence &amp; Work</button>
+                  <button type="button" data-tab="reflection" class="tab-btn pb-3 border-b-2 border-transparent cursor-pointer">5-Part Reflection</button>
+                </div>
+
+                <div class="tab-panel" data-panel="evidence">
+                  <dl class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm leading-relaxed">
+                    <div>
+                      <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-sage mb-1">Video Link &amp; Storyboard / Slides</dt>
+                      <dd class="text-ink/85"><span class="ph">[Add video link, storyboard, or presentation slides]</span></dd>
+                    </div>
+                    <div>
+                      <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-sage mb-1">Lifecycle Decisions Explanation</dt>
+                      <dd class="text-ink/85"><span class="ph">[Explain ingestion, storage, transformation, serving &amp; Excel row-limit lessons]</span></dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div class="tab-panel hidden" data-panel="reflection">
+                  <ul class="space-y-3 text-sm text-ink/85 leading-relaxed">
+                    <li><strong class="text-ink font-medium">1. Summary, Contribution &amp; Learning:</strong> <span class="ph">[Your role in Group S2-G3 and key takeaways]</span></li>
+                    <li><strong class="text-ink font-medium">2. Data Engineering Concept / Tool / Practice:</strong> <span class="ph">[Data lifecycle stages, scalability, and schema reliability]</span></li>
+                    <li><strong class="text-ink font-medium">3. Meaningful Challenge / Decision / Limitation:</strong> <span class="ph">[e.g., handling spreadsheet scale limits or coordinating group narrative]</span></li>
+                    <li><strong class="text-ink font-medium">4. Connection to SCST1133 CLO:</strong> <span class="ph">[CLO # placeholder]</span></li>
+                    <li><strong class="text-ink font-medium">5. Specific Improvement / Next Step:</strong> <span class="ph">[Next step for deeper lifecycle analysis]</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ARTIFACT 05 -->
+        <article class="artifact-card reveal glass-card rounded-3xl overflow-hidden" data-category="data" data-open="false">
+          <button type="button" class="artifact-trigger w-full px-6 sm:px-9 py-6 flex items-center justify-between gap-4 text-left cursor-pointer">
+            <div class="flex items-baseline gap-4 sm:gap-7">
+              <span class="font-serif italic text-2xl sm:text-3xl text-rose shrink-0">05</span>
+              <div>
+                <h3 class="font-serif text-xl sm:text-2xl text-ink leading-snug">Data Acquisition Work</h3>
+                <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-sage mt-1">Dataset Collection &amp; Quality Assessment</p>
+              </div>
+            </div>
+            <span class="toggle-icon font-mono text-2xl text-sage leading-none shrink-0">+</span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner">
+              <div class="px-6 sm:px-9 pb-8 pt-2 border-t border-sand/70">
+                <div class="flex gap-6 border-b border-sand/70 mb-6 text-xs font-mono uppercase tracking-[0.12em] text-sage">
+                  <button type="button" data-tab="evidence" class="tab-btn active pb-3 border-b-2 border-transparent cursor-pointer">Evidence &amp; Work</button>
+                  <button type="button" data-tab="reflection" class="tab-btn pb-3 border-b-2 border-transparent cursor-pointer">5-Part Reflection</button>
+                </div>
+
+                <div class="tab-panel" data-panel="evidence">
+                  <dl class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm leading-relaxed">
+                    <div>
+                      <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-sage mb-1">Dataset, Method &amp; Tools</dt>
+                      <dd class="text-ink/85"><span class="ph">[Describe dataset source, collection method, and tools used]</span></dd>
+                    </div>
+                    <div>
+                      <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-sage mb-1">Data Quality &amp; Output</dt>
+                      <dd class="text-ink/85"><span class="ph">[Note missing values, formatting checks, ethics, and final output link]</span></dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div class="tab-panel hidden" data-panel="reflection">
+                  <ul class="space-y-3 text-sm text-ink/85 leading-relaxed">
+                    <li><strong class="text-ink font-medium">1. Summary, Contribution &amp; Learning:</strong> <span class="ph">[What dataset you gathered, processed, and learned]</span></li>
+                    <li><strong class="text-ink font-medium">2. Data Engineering Concept / Tool / Practice:</strong> <span class="ph">[Data acquisition, validation, completeness, and consistency]</span></li>
+                    <li><strong class="text-ink font-medium">3. Meaningful Challenge / Decision / Limitation:</strong> <span class="ph">[Data quality issue or source limitation addressed]</span></li>
+                    <li><strong class="text-ink font-medium">4. Connection to SCST1133 CLO:</strong> <span class="ph">[CLO # placeholder]</span></li>
+                    <li><strong class="text-ink font-medium">5. Specific Improvement / Next Step:</strong> <span class="ph">[How you will automate or validate acquisition next time]</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ARTIFACT 06 -->
+        <article class="artifact-card reveal glass-card rounded-3xl overflow-hidden" data-category="design" data-open="false">
+          <button type="button" class="artifact-trigger w-full px-6 sm:px-9 py-6 flex items-center justify-between gap-4 text-left cursor-pointer">
+            <div class="flex items-baseline gap-4 sm:gap-7">
+              <span class="font-serif italic text-2xl sm:text-3xl text-rose shrink-0">06</span>
+              <div>
+                <h3 class="font-serif text-xl sm:text-2xl text-ink leading-snug">Presentation &amp; Other Selected Activities</h3>
+                <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-sage mt-1">Slides &bull; Demonstrations &bull; External Work</p>
+              </div>
+            </div>
+            <span class="toggle-icon font-mono text-2xl text-sage leading-none shrink-0">+</span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner">
+              <div class="px-6 sm:px-9 pb-8 pt-2 border-t border-sand/70">
+                <div class="flex gap-6 border-b border-sand/70 mb-6 text-xs font-mono uppercase tracking-[0.12em] text-sage">
+                  <button type="button" data-tab="evidence" class="tab-btn active pb-3 border-b-2 border-transparent cursor-pointer">Evidence &amp; Work</button>
+                  <button type="button" data-tab="reflection" class="tab-btn pb-3 border-b-2 border-transparent cursor-pointer">5-Part Reflection</button>
+                </div>
+
+                <div class="tab-panel" data-panel="evidence">
+                  <dl class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm leading-relaxed">
+                    <div>
+                      <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-sage mb-1">Slides, Demonstration &amp; Results</dt>
+                      <dd class="text-ink/85"><span class="ph">[Add slide deck link, demo notes, or presentation outcomes]</span></dd>
+                    </div>
+                    <div>
+                      <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-sage mb-1">Externally Hosted Work</dt>
+                      <dd class="text-ink/85"><span class="ph">[Link to external repository, showcase, or activity evidence]</span></dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div class="tab-panel hidden" data-panel="reflection">
+                  <ul class="space-y-3 text-sm text-ink/85 leading-relaxed">
+                    <li><strong class="text-ink font-medium">1. Summary, Contribution &amp; Learning:</strong> <span class="ph">[What you presented or built and what you gained]</span></li>
+                    <li><strong class="text-ink font-medium">2. Data Engineering Concept / Tool / Practice:</strong> <span class="ph">[Technical communication or data storytelling practice]</span></li>
+                    <li><strong class="text-ink font-medium">3. Meaningful Challenge / Decision / Limitation:</strong> <span class="ph">[Pacing, Q&amp;A, or technical constraint managed]</span></li>
+                    <li><strong class="text-ink font-medium">4. Connection to SCST1133 CLO:</strong> <span class="ph">[CLO # placeholder]</span></li>
+                    <li><strong class="text-ink font-medium">5. Specific Improvement / Next Step:</strong> <span class="ph">[Actionable refinement for future presentations]</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
     </section>
   </main>
 
-  <footer><p>© 2026 Your Name</p></footer>
+  <!-- ============================================================ -->
+  <!-- MINIMALIST BOTANICAL FOOTER                                   -->
+  <!-- ============================================================ -->
+  <footer id="contact" class="relative z-10 border-t border-sand/80 mt-8">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 py-12 flex flex-col items-center text-center gap-6">
+      <svg class="w-8 h-8 text-sage" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+        <path d="M16 28V12" />
+        <path d="M16 21c-4.5 0-7.5-2.5-7.5-5.5 3 0 6 1.5 7.5 5.5Z" fill="#EBF0EC" />
+        <path d="M16 17c4.5 0 7.5-2.5 7.5-5.5-3 0-6 1.5-7.5 5.5Z" fill="#EBF0EC" />
+        <circle cx="16" cy="8.5" r="3.2" stroke="#B87D7A" fill="#F6ECEB" />
+      </svg>
+
+      <div class="flex flex-wrap justify-center items-center gap-6 text-[11px] font-mono uppercase tracking-[0.14em] text-sage">
+        <a href="#about" class="hover:text-ink transition-colors">Profile</a>
+        <a href="#scst1133" class="hover:text-ink transition-colors">SCST1133</a>
+        <a href="https://github.com/nurulaliasakinah" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub</a>
+        <a href="https://nurulaliasakinah.github.io" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">E-Portfolio</a>
+        <a href="#top" class="px-4 py-1.5 rounded-full border border-sand hover:border-ink hover:text-ink transition-colors">
+          Back to top ↑
+        </a>
+      </div>
+
+      <p class="font-mono text-[11px] text-sage/80 tracking-[0.06em]">
+        &copy; 2026 Nurul Alia Sakinah Binti Mohd Ajis &middot; Universiti Teknologi Malaysia
+      </p>
+    </div>
+  </footer>
+
+  <!-- ============================================================ -->
+  <!-- INTERACTIVITY: SCROLL PROGRESS, GLOW, PETALS, TABS & REVEALS -->
+  <!-- ============================================================ -->
+  <script>
+    // 1. Scroll Progress Indicator
+    const progressBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressBar.style.width = pct + '%';
+    }, { passive: true });
+
+    // 2. Soft Cursor Glow
+    const cursorGlow = document.getElementById('cursor-glow');
+    if (cursorGlow) {
+      window.addEventListener('mousemove', (e) => {
+        cursorGlow.style.left = e.clientX + 'px';
+        cursorGlow.style.top = e.clientY + 'px';
+      }, { passive: true });
+    }
+
+    // 3. Ambient Floating Botanical Petals Canvas
+    const canvas = document.getElementById('petal-canvas');
+    const ctx = canvas.getContext('2d');
+    let petals = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const petalColors = [
+      'rgba(184, 125, 122, 0.28)', // soft dusty rose
+      'rgba(107, 130, 114, 0.24)', // muted sage leaf
+      'rgba(226, 178, 175, 0.34)', // pale blush petal
+    ];
+
+    function createPetal() {
+      return {
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        rx: 4 + Math.random() * 4.5,
+        ry: 7 + Math.random() * 6,
+        speedY: 0.25 + Math.random() * 0.45,
+        speedX: (Math.random() - 0.5) * 0.35,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.008,
+        color: petalColors[Math.floor(Math.random() * petalColors.length)],
+        sway: Math.random() * Math.PI * 2,
+      };
+    }
+
+    const petalCount = window.innerWidth < 640 ? 12 : 22;
+    for (let i = 0; i < petalCount; i++) {
+      const p = createPetal();
+      p.y = Math.random() * canvas.height;
+      petals.push(p);
+    }
+
+    function drawPetals() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      petals.forEach((p) => {
+        p.sway += 0.01;
+        p.y += p.speedY;
+        p.x += p.speedX + Math.sin(p.sway) * 0.25;
+        p.angle += p.spin;
+
+        if (p.y > canvas.height + 24) {
+          p.y = -24;
+          p.x = Math.random() * canvas.width;
+        }
+        if (p.x > canvas.width + 24) p.x = -24;
+        if (p.x < -24) p.x = canvas.width + 24;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        ctx.restore();
+      });
+      requestAnimationFrame(drawPetals);
+    }
+    window.addEventListener('load', () => {
+      drawPetals();
+    });
+
+    // 4. Scroll Reveal Observer
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // 5. Accordion Expand/Collapse
+    document.querySelectorAll('.artifact-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const card = trigger.closest('.artifact-card');
+        const isOpen = card.getAttribute('data-open') === 'true';
+        card.setAttribute('data-open', String(!isOpen));
+      });
+    });
+
+    // 6. Inner Tabs (Evidence vs 5-Part Reflection)
+    document.querySelectorAll('.artifact-card').forEach((card) => {
+      const tabButtons = card.querySelectorAll('.tab-btn');
+      const tabPanels = card.querySelectorAll('.tab-panel');
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetTab = btn.getAttribute('data-tab');
+
+          tabButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          tabPanels.forEach((panel) => {
+            if (panel.getAttribute('data-panel') === targetTab) {
+              panel.classList.remove('hidden');
+            } else {
+              panel.classList.add('hidden');
+            }
+          });
+        });
+      });
+    });
+
+    // 7. Category Filter Buttons
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const artifactCards = document.querySelectorAll('.artifact-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selectedFilter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        artifactCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          if (selectedFilter === 'all' || category === selectedFilter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
 </body>
+</html>
 </html>
